@@ -1,36 +1,43 @@
-@media(max-aspect-ratio:4/3){
- :root{--size:clamp(14px,1.82vw,21px)}
- #scores{top:calc(2.5vw + 3.45em);font-size:.85em;left:auto;right:var(--gutter);translate:none}
- #pilot{max-width:58vw}
+@media(max-width:930px),(max-aspect-ratio:6/5){
+ :root{--k:clamp(11.5px,1.65vw,16px);--pad:1.74vw}
+ #stats{font-size:.92em;gap:.45em}
+ #buttons,#tools{font-size:.92em}
+ #brief{padding:.7em;gap:.6em}
+ .badge{display:none}
+ #tip{white-space:normal;width:max-content;max-width:89vw}
 }
-@media(max-width:950px){
- :root{--size:clamp(12px,1.58vw,16px);--gutter:1.65vw}
- #pilot{max-width:37vw}
- #pilot #face{width:3.61em;height:3.61em}
- #quip{top:calc(var(--gutter) + 5em)}
- #scores{font-size:.93em}
- .dial{padding:0 .54em}
- #tools{font-size:.88em}
+@media(max-width:640px),(max-aspect-ratio:4/5){
+ :root{--k:clamp(12px,3.33vw,16px);--pad:3.2vw}
+ #brief{max-width:61vw;padding:.67em .94em .79em}
+ #stats{left:var(--pad);top:calc(var(--pad) + 5em);translate:none}
+ #danger{font-size:.83em;top:calc(var(--pad) + 5.5em)}
+ #notice{top:calc(var(--pad) + 8.5em);max-width:81vw;font-size:.95em}
+ #recenter{display:none}
+ nav button{width:2.52em}
+ #buttons,#tools{width:94vw;flex-wrap:wrap}
+ #banner{font-size:6vw;top:27%}
+ #footer{bottom:5.8%;width:94vw}
+ #extra{flex-wrap:wrap}
+ #card{padding:1.65em 1.3em}
 }
-@media(max-width:670px),(max-aspect-ratio:4/5){
- :root{--size:clamp(12.2px,2.9vw,17px);--gutter:3.25vw}
- #pilot{max-width:62%;padding-right:.77em;min-height:4.2em}
- #scores{top:calc(var(--gutter) + 5.21em);left:var(--gutter);right:auto;font-size:.96em;translate:none}
- #quip{top:calc(var(--gutter) + 8.48em)}
- nav{gap:.4em}#cam{display:none}
- #footer{bottom:6%}#tips{display:none}#touchHint{display:flex}
- .flatCtrl{font-size:.92em;padding:.73em .94em;min-width:auto}
- #tuning{gap:.38em}
- #jump{font-size:.99em;padding:.85em 1.06em .97em}
- #tools{max-width:93vw;flex-wrap:wrap;font-size:1em}
- #announce{font-size:5vw;top:28%}
+@media(max-height:480px) and (orientation:landscape){
+ :root{--k:clamp(10px,1.6vw,13px);--pad:8px}
+ #brief{max-width:35vw}
+ #stats{top:var(--pad);left:51%;translate:-50% 0;font-size:.87em}
+ #footer{bottom:2%;gap:.44em}
+ #tip{padding:.32em .84em .39em}
+ #buttons,#tools{font-size:.86em}
+ #buttons button,#tools button{padding:.64em .95em .75em}
+ #notice{top:calc(var(--pad) + 4.7em);max-width:33vw}
+ #danger{font-size:.77em}
 }
-@media(max-height:520px) and (orientation:landscape){
- :root{--size:clamp(11px,1.68vw,14px);--gutter:9px}
- #pilot{max-width:36vw;min-height:3.6em;font-size:.92em}
- #scores{left:51%;right:auto;top:var(--gutter);translate:-50% 0;font-size:.79em}
- #footer{bottom:2%}#tips,#touchHint{display:none}
- #cam{display:inline-flex}
- .circle{width:2.32em;height:2.32em}
- #tuning{font-size:.91em}#tools{font-size:.81em}
+
+@media(min-width:641px) and (max-width:1140px){
+ #brief{max-width:31vw}
+ #stats{font-size:.87em}
+}
+@media(max-width:640px){
+ #danger{top:calc(var(--pad) + 8.86em);right:var(--pad);max-width:41vw}
+ #notice{top:calc(var(--pad) + 8.31em);left:var(--pad);max-width:53vw;font-size:.87em}
+ #stats{gap:.52em}
 }

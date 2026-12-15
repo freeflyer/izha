@@ -2,81 +2,67 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Звичайний сніданок • Рейс 07</title>
-<link rel="stylesheet" href="./css/base.css">
-<link rel="stylesheet" href="./css/arcade.css">
-<script defer src="./js/vendor.min.js"></script>
-<script defer src="./js/course.js"></script>
-<script defer src="./js/game.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Пограбування сніданку</title>
+<link rel="stylesheet" href="./css/base.css?v=1b3b5bfe3108">
+<link rel="stylesheet" href="./css/arcade.css?v=17a7c8c770b0">
+<script defer src="./js/vendor.min.js?v=8f86acd23455"></script>
+<script defer src="./js/course.js?v=4443b1200a89"></script>
+<script defer src="./js/game.js?v=7bbf9b87f2c9"></script>
 </head>
 <body>
-<div id="loading">Підсмажую хліб…</div>
-<canvas id="view" aria-label="Стіл зі сніданком. Перетягуй предмети лівою кнопкою миші, нахиляй правою."></canvas>
+<div id="loading"><i></i>Підсмажую хліб…</div>
+<canvas id="view" aria-label="Перетягни сир у тарілку та зупини тягачі"></canvas>
 <canvas id="guide" aria-hidden="true"></canvas>
 <div id="ui">
- <div id="way"><i></i></div>
- <div id="pilot">
-   <svg id="face" viewBox="0 0 84 84" aria-hidden="true">
-   <g stroke="#361707" stroke-linejoin="round">
-    <path stroke-width="4" fill="#ae4e19" d="M11 40C-3 34-1 12 23 9Q43 4 62 10C83 12 90 32 73 41L72 67Q71 77 60 77H23Q13 76 13 67Z"/>
-    <path stroke="#f79733" stroke-width="4" fill="#ffdf93" d="M18 35C6 30 8 18 25 15Q42 10 60 16C76 19 78 31 66 36L65 64Q65 70 59 70H26Q20 70 20 64Z"/>
-   </g>
-   <ellipse cx="24" cy="52" rx="7" ry="4" fill="#f48758"/><ellipse cx="61" cy="52" rx="7" ry="4" fill="#f48758"/>
-   <g id="eyes"><g fill="#fffdf8" stroke="#381a0e" stroke-width="2.5"><ellipse cx="31" cy="38" rx="9.5" ry="11"/><ellipse cx="53" cy="38" rx="9.5" ry="11"/></g>
-    <g id="look"><circle cx="32" cy="38" r="5"/><circle cx="52" cy="38" r="5"/><circle cx="30" cy="36" r="1.9" fill="white"/><circle cx="50" cy="36" r="1.9" fill="white"/></g>
-   </g>
-   <path fill="#421a14" d="M30 52q11 3 24-1c-3 16-20 17-24 1"/><path fill="#f86e6b" d="M36 60q6-6 13-1-6 7-13 1"/>
-  </svg>
-   <div class="ticket"><div id="phase">РЕЙС 07 &nbsp; / &nbsp; СНІДАНОК</div><h1 id="goal">Поклади сир на тост</h1></div>
- </div>
- <div id="scores">
-  <span class="dial"><svg viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="13" ry="9"/><ellipse cx="15" cy="15" rx="8" ry="5"/></svg><b id="safe">15</b><small>/15</small></span>
-  <span id="force" class="dial">1,00 g</span>
-  <span class="dial"><svg id="star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></svg><b id="points">0</b></span>
- </div>
- <nav aria-label="Керування">
-   <button class="circle" id="cam" aria-label="Повернути камеру" title="Повернути камеру"><svg viewBox="0 0 28 28"><path d="M2 12V5h7m10 0h7v7m0 5v6h-7M9 23H2v-6"/><circle cx="14" cy="14" r="5"/></svg></button>
-   <button class="circle" id="sound" aria-pressed="false" title="Увімкнути звук" aria-label="Увімкнути звук"><svg viewBox="0 0 30 30"><path d="M3 11h5l7-6v20l-7-6H3Z" fill="currentColor"/><path id="speaker" d="m21 12 6 6m0-6-6 6"/></svg></button>
-   <button class="circle" id="info" title="Як грати" aria-label="Як грати"><svg viewBox="0 0 28 28" style="stroke-width:3.2"><path d="M8 9a6 5.7 0 1 1 9.3 4.5q-3.3 1.8-3.3 3.9M14 23h.05"/></svg></button>
-   <button class="circle" id="pause" title="Пауза" aria-label="Пауза"><svg viewBox="0 0 28 28" style="stroke-width:4.1"><path d="M8.8 6v16M19.2 6v16"/></svg></button>
+ <div class="gauge"><i id="elapsed"></i></div>
+ <header id="brief">
+  <span class="badge"><svg viewBox="0 0 48 48"><path d="M7 12q17-1 17-8 0 7 17 8v13Q40 37 24 44 8 37 7 25Z" fill="#ffe6a1" stroke="#25170f" stroke-width="2.7"/><path d="M15 18h18v12H15z" fill="#291d19" stroke="#291d19" stroke-width="3" stroke-linejoin="round"/><path d="M19 22v4m10-4v4" stroke="#ffde54" stroke-width="3" stroke-linecap="round"/></svg></span>
+  <div><div class="mono" id="phase">ОБОРОНА 01 / 09</div><h1 id="goal">Не дай вкрасти сир!</h1></div>
+ </header>
+ <div id="stats" aria-live="polite"><div title="Їжа під захистом" id="kept"><svg viewBox="0 0 30 26"><path d="M3 13a12 8.5 0 1 0 24 0 12 8.5 0 1 0-24 0ZM8 13a7 4 0 1 0 14 0 7 4 0 1 0-14 0Z"/></svg><b id="safe">15</b><small>/15</small></div><span id="stops" title="Зірви 8 спроб крадіжки">Захист 0 / 8</span><strong id="timer">14:00</strong><div title="Бали за захист"><svg class="star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></svg><b id="points">0</b></div></div>
+ <nav>
+  <button id="recenter" aria-label="Повернути камеру" title="Повернути камеру"><svg viewBox="0 0 28 28"><path d="M2 12V5h7m10 0h7v7m0 5v6h-7M9 23H2v-6"/><circle cx="14" cy="14" r="5"/></svg></button>
+  <button id="sound" aria-label="Увімкнути звук" title="Увімкнути звук" aria-pressed="false"><svg viewBox="0 0 30 30"><path d="M3 11h5l7-6v20l-7-6H3Z" fill="currentColor"/><path id="speaker" d="m21 12 6 6m0-6-6 6"/></svg></button>
+  <button id="help" title="Як грати" aria-label="Як грати"><svg viewBox="0 0 28 28"><path d="M8 9a6 5.7 0 1 1 9.3 4.5q-3.3 1.8-3.3 3.9M14 23h.05"/></svg></button>
+  <button id="pause" title="Пауза" aria-label="Пауза"><svg viewBox="0 0 28 28"><path d="M9 6v16M19 6v16" stroke-width="4.6"/></svg></button>
  </nav>
- <div id="quip" hidden aria-live="polite"></div>
+ <div id="notice" hidden></div>
+ <div id="banner" hidden></div>
  <div id="pop" hidden></div>
- <div id="announce" hidden></div>
+ <div id="danger" hidden></div>
  <div id="footer">
-  <div id="tuning">
-   <button class="flatCtrl" id="slow" aria-pressed="false" title="Сповільнити час"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="11.5" stroke-dasharray="38 4 2 4 2 4 2 4 2 4 2 4"/><path d="M15 8v8l5 2"/></svg><span>Слоумо</span></button>
-   <button id="jump" title="Струснути стіл і тарілку"><svg viewBox="0 0 30 30"><path d="M3 21q12 9 24 0M15 19V3m-6 6 6-6 6 6"/></svg>Підкинути</button>
-   <button class="flatCtrl" id="boost" aria-pressed="false" title="Прискорити політ"><svg viewBox="0 0 30 30"><path d="m5 6 9 9-9 9m12-18 9 9-9 9"/></svg><span id="speedLabel">Більше хаосу</span></button>
+  <div id="tip">Тягни сир ліворуч, щоб зірвати трос</div>
+  <div id="buttons">
+   <button id="slow" title="Сповільнити час"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9M12 7v6l4 2M4 7h4M2 3h5"/></svg>Слоумо</button>
+   <button id="jump" class="primary" title="Підкинути все на тарілці"><svg viewBox="0 0 30 30"><path d="M3 21q12 9 24 0M15 19V3m-6 6 6-6 6 6"/></svg><span>Підкинути</span></button>
+   <button id="tow" hidden><svg viewBox="0 0 28 28"><rect x="3" y="7" width="22" height="17" rx="4"/><path d="M14 3v4m-5 7v3m10-3v3"/></svg><span>Буксир</span></button>
+   <button id="pin" hidden><svg viewBox="0 0 24 24"><path d="M6 4h12l-2 2v5l3 4H5l3-4V6ZM12 16v6"/></svg><span>Фіксатор</span></button>
+   <button id="turbo" title="Змінити темп нальоту"><svg viewBox="0 0 26 26"><path d="m4 6 8 7-8 7m10-14 8 7-8 7"/></svg><span>Швидше</span></button>
   </div>
   <div id="tools" hidden>
-   <button id="turn">↻ Повернути</button><button id="flip">Перевернути</button><button id="pour">Нахилити</button>
-   <button id="lift">↕ Висота</button><button id="flat">Вирівняти</button>
+   <button id="turn">↻ Обернути</button><button id="flip">Перевернути</button><button id="pour">Нахилити</button><button id="lift">↕ Висота</button><button id="flat">Вирівняти</button>
   </div>
-  <div id="tips"><span id="dragHint">Тягни лівою</span><i></i><span>Крути коліщатком</span><i></i><span>Нахиляй правою</span></div>
-  <div id="touchHint">Тягни предмети або підкинь тарілку</div>
+  <div id="tips" hidden><span id="dragHint"></span></div>
  </div>
 </div>
 <section id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="menuTitle">
  <div id="card">
-  <span id="sector">РЕЙС 07</span>
-  <h2 id="menuTitle">Пауза</h2>
+  <div class="mono" id="sector">ДОСЬЄ 07</div>
+  <h2 id="menuTitle">Пограбування сніданку</h2>
   <p id="summary"></p>
-  <div id="totals" hidden>
-   <span>Трюки<b id="stuntTotal"></b></span>
-   <span>Висота<b id="highTotal"></b></span>
-   <span>Бали<b id="scoreTotal"></b></span>
-  </div>
   <div id="rules">
-   <p><b>Збережи сніданок на тарілці.</b> Заробляй бали за їжу на тарілці й виконуй додаткові трюки. Політ триває навіть тоді, коли щось не вийшло.</p>
-   <p><b>Ліва кнопка.</b> Потягни повільно, щоб покласти предмет, або відпусти на змаху, щоб кинути. Один клік бере предмет, наступний кладе.</p>
-   <p><b>Права кнопка</b> нахиляє предмет, <b>коліщатко</b> обертає. Тягни тарілку за край або клацни по ньому, щоб підкинути їжу.</p>
-   <p>Потягни за стіл, щоб оглянути його з іншого боку. «Підкинути» струшує весь стіл. «Більше хаосу» прискорює політ у 9 разів.</p>
+   <p><b>Зірви 8 крадіжок і збережи хоча б 8 із 15 шматочків.</b> Захист зростає, коли ти зриваєш троси, захоплюєш роботів або повертаєш їжу. Усе, що потрапило на червону смугу праворуч, вважається вкраденим. Перетягни здобич назад до кінця відліку.</p>
+   <p><b>Ліва кнопка</b> піднімає будь-який предмет або робота. Потягни проти троса, щоб зірвати гак. Тягни за стіл правою кнопкою для огляду.</p>
+   <p><b>Права кнопка</b> нахиляє, коліщатко обертає. Клікни один раз, щоб з’явилися кнопки дій, і ще раз, щоб покласти предмет.</p>
+   <p><b>Твоя команда.</b> Перенеси жовтого тягача на тарілку. Бірюзовий робот повертатиме їжу. Проведи виделкою по тросах або перетягни один трос на іншого робота. Відкрий банку й нахили її над колесами.</p>
+   <p id="later">Затисни «Підкинути» для вищого стрибка. Після трьох перехоплень він розкручує тарілку. Зніми обидва гаки крана, щоб керувати ним.</p>
   </div>
-  <div id="actions"><button id="resume">Продовжити</button><button id="restart">Спочатку</button></div>
-  <div class="subactions"><button id="clean">Сховати написи</button><button id="expand">На весь екран</button></div>
+  <div id="result" hidden></div>
+  <div id="actions"><button class="primary" id="resume">Продовжити</button><button id="restart">Спочатку</button></div>
+  <div id="extra"><button id="clean">Сховати написи</button><button id="expand">На весь екран</button><button id="fpsSwitch">Показати FPS</button></div>
  </div>
 </section>
+<div id="fps" hidden></div>
 </body>
 </html>
