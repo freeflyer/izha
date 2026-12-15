@@ -1,0 +1,98 @@
+#voyage{position:fixed;inset:0;overflow:hidden;color:#fffefa;font-family:"Segoe UI",Arial,sans-serif;user-select:none;touch-action:none;--size:clamp(.44px,min(.05208333vw,.092593vh),1.65px);--scale:clamp(12px,2.09vmin,25px);font-size:var(--scale)}
+#fxInk,#flightUI,#openTitle,#glass{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#glass{pointer-events:auto;touch-action:none;background:none}
+#fxInk{mix-blend-mode:screen}
+#voyage button{font-family:inherit;outline-offset:5px}
+#flightUI{background:linear-gradient(#000917d6,transparent 11%,transparent 92%,#000814c7)}
+#openTitle{background:linear-gradient(0deg,#130603cc 0%,#17080469 19%,transparent 40%),linear-gradient(#0c050326,transparent 18%)}
+#openBrand{position:absolute;left:4vw;bottom:5.5%;pointer-events:none}
+#openBrand h2{font-size:clamp(42px,min(6.08vw,11vh),150px);line-height:.93;letter-spacing:-.031em;margin:.13em 0 .16em;font-weight:900;text-shadow:0 .04em .28em #0003}
+#openBrand h2 em{color:#ffd363;font-style:normal}
+#featureTag,#filmTag,.flightKicker{font:700 .82em/1.2 Consolas,"Courier New",monospace;text-transform:uppercase;letter-spacing:.163em;display:flex;align-items:center;gap:.82em}
+#featureTag:before,.flightKicker:before{content:"";width:2.19em;height:.19em;background:#ffd366}
+#opening{position:absolute;right:4.05vw;bottom:6.3%}
+#voyage .prime{gap:.72em;border-radius:3em;background:#ffd561;color:#211506;font-weight:900;font-size:1.42em;letter-spacing:-.028em;box-shadow:0 .2em .85em #1107014a,inset 0 2px #fff4ce70;padding:.94em 1.42em 1.031em}
+#voyage .prime svg{height:1.05em;width:1.05em;stroke-width:2.46;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#vControls{position:absolute;right:2.35vw;top:2.45vh;display:flex;gap:.59em;align-items:center;pointer-events:none;font-size:.97em}
+#voyage .orb,#voyage .smallOpt{color:white;background:#060b14b5;box-shadow:inset 0 0 0 1px #fffffe3d;backdrop-filter:blur(14px);font-weight:700;border-radius:4em;height:2.82em;gap:.65em}
+#voyage .orb{width:2.82em}
+#voyage .orb:hover,#voyage .smallOpt:hover{background:#293a55}
+#voyage .orb svg,#voyage .smallOpt svg{width:1.28em;height:1.28em;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:currentColor;stroke-width:2.28}
+#voyage .smallOpt{font-size:.93em;height:3em;padding:0 1.32em}
+#stackChoice{position:absolute;top:2.45vh;left:2.35vw}
+#touchCap{position:absolute;display:grid;place-content:center;width:calc(112*var(--size));height:calc(112*var(--size));transform:translate(-50%,-50%);border-radius:50%;background:#09102033;border:2px solid #fff9da;box-shadow:0 3px 20px #0a111844}
+#touchCap:before,#touchCap:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff2be;animation:callCap 2s cubic-bezier(.15,.55,.38,.86) infinite}
+#touchCap:after{animation-delay:-1s}
+#touchCap svg{width:calc(39*var(--size));fill:white;filter:drop-shadow(0 1px 5px #0007)}
+@keyframes callCap{to{transform:scale(1.84);opacity:0}}
+#flightBadge{position:absolute;left:2.4vw;top:2.38vh;display:flex;align-items:center;gap:.84em;line-height:1;font-size:1em}
+#phaseNo{font:900 2.64em/.92 "Segoe UI",Arial;letter-spacing:-.062em;color:var(--accent)}
+#flightBadge h3{margin:0;font-size:1.343em;line-height:1.08;letter-spacing:-.042em;font-weight:900;text-shadow:0 2px 5px #040919}
+#dots{margin-top:.43em;display:flex;gap:.29em}
+#dots i{width:1.97em;height:.19em;display:block;background:#fff3}#dots i.done{background:#fff}#dots i.live{background:var(--accent);box-shadow:0 0 9px var(--accent)}
+#remaining{position:absolute;left:50%;top:2.25vh;transform:translateX(-50%);display:flex;align-items:center;gap:.67em}
+#remaining svg{width:1.38em;height:1.38em;color:var(--accent);fill:none;stroke:currentColor;stroke-width:2}
+@media(min-aspect-ratio:6/5){#instruction{font-size:1.12em!important}}#points{font-size:1.97em;font-weight:900;letter-spacing:-.042em;font-variant-numeric:tabular-nums;line-height:1.05}
+#points b{font-size:.62em;font-weight:600;opacity:.64}
+#upperProgress{position:absolute;left:0;top:0;width:100%;height:max(2px,.33vh);background:#fff1}
+#upperProgress span{display:block;width:100%;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px var(--accent)}
+#flightFoot{position:absolute;bottom:1.86vh;left:2.38vw;right:2.38vw;display:flex;align-items:center;justify-content:space-between;gap:1.2em;font-size:.93em}
+#fuel{display:flex;gap:.72em;align-items:center;font-weight:800}
+#fuel svg{width:1.22em;height:1.22em;fill:var(--accent)}
+#charge{width:6.12em;height:.41em;background:#ffffff33;transform:skewX(-18deg)}
+#charge i{display:block;background:var(--accent);height:100%;transform-origin:left}
+#instruction{font-size:1.08em;letter-spacing:-.015em;color:#f6fbff;text-shadow:0 2px 5px #020b1d}
+#hits{font-weight:850;font-size:1.18em;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+#instruction,#hits,#fuel{min-width:11.4em}#instruction{text-align:center}#hits{text-align:right}
+#caption{position:absolute;left:50%;top:50%;width:100%;translate:-50% -50%;display:flex;flex-direction:column;text-align:center;align-items:center;text-shadow:0 .15em 1.1em #000c;pointer-events:none}
+#caption h2{font-size:clamp(30px,calc(121*var(--size)),180px);letter-spacing:-.043em;line-height:.98;font-weight:900;margin:.12em 0 .18em;text-transform:uppercase}
+#caption small{font-size:1.35em;font-weight:700;line-height:1.2;text-shadow:0 .07em .14em #000,0 0 .44em #000,0 0 .73em #000c}
+#caption:before{content:"";position:absolute;inset:-40% 0 -60%;z-index:-1;background:radial-gradient(ellipse 60% 53% at 50% 50%,#020619b5,transparent)}
+#caption{isolation:isolate}
+#caption #filmTag{font-size:1.1em;color:var(--accent,#ffcb5f);letter-spacing:.25em}
+#filmTag:before,#filmTag:after{content:"";width:3em;height:2px;background:currentColor}
+#skipScene{position:absolute;bottom:4vh;right:3.2vw}
+#quiet{position:absolute;top:4%;left:4%;background:#070e17b0;border-radius:.72em;font:700 .92em/1 Consolas,monospace;display:flex;align-items:center;gap:.9em;padding:.9em 1.22em;letter-spacing:.092em;pointer-events:none}
+#quiet b{font-size:1.6em;color:#ffda62}
+#freezeSheet{position:absolute;inset:0;background:radial-gradient(ellipse at top,#182137af,#050915e8);display:grid;place-items:center;backdrop-filter:blur(11px)}
+#panelInfo{width:min(630px,94vw);padding:1.7em;max-height:95vh;overflow:auto;touch-action:pan-y}
+#panelInfo h2{font-size:2.95em;font-weight:900;margin:.06em 0 .3em;letter-spacing:-.05em;line-height:1.14}
+#panelInfo p{font-weight:500;font-size:1.05em;line-height:1.46;color:#e6effe}
+#panelInfo .flightKicker{margin-bottom:.9em;color:#ffd86e}
+#acts{display:grid;grid-template-columns:1fr 1fr;gap:.54em;margin:1em 0 1.32em}
+#acts button{justify-content:flex-start;text-align:left;font-size:.94em;border-radius:.65em;background:#ddeaff13;box-shadow:inset 0 0 0 1px #e9f4ff3c;line-height:1.2;padding:.87em .89em;gap:.74em;white-space:normal;font-weight:700}
+#acts button:hover{background:#e9f2ff30}
+#acts button.chosen{box-shadow:inset 0 0 0 1.5px var(--accent)}
+#acts b{font:800 .93em Consolas,monospace}
+#panelButtons{display:flex;flex-wrap:wrap;gap:.79em;align-items:center}
+#panelButtons #resumeShow{font-size:1em}
+#outro{position:absolute;bottom:0;left:0;width:100%;padding:21vh 5vw 6.2vh;background:linear-gradient(transparent,#090912d6 61%,#090912f0);pointer-events:none}
+#outro h2{font-size:clamp(38px,6.9vw,136px);margin:.1em 0;line-height:1.05;letter-spacing:-.058em;font-weight:900}
+#outro p{font-size:1.33em;margin:.4em .11em 1.32em}
+#outroButtons{display:flex;gap:.83em;align-items:center}#outroButtons #onceMore{font-size:1em}
+@media(max-aspect-ratio:6/5){
+ #flightBadge h3{font-size:1.05em}
+ #flightFoot{flex-wrap:wrap;gap:1em}
+ #instruction{order:3;flex-basis:100%}
+ #caption h2{font-size:7.4vw}
+ #openBrand{bottom:16%}#opening{bottom:5%;right:auto;left:4vw}
+ #remaining{top:10vh}
+}
+@media(max-aspect-ratio:4/5){
+ #voyage{--scale:clamp(11px,3.42vw,18px);--size:calc(.00052 * 100vw)}
+ #opening,#openBrand{left:6vw}#openBrand{bottom:17%}#opening{bottom:7%}
+ #openTitle{background:linear-gradient(#08102072,transparent 27%,transparent 64%,#0b0705ee)}
+ #flightFoot{bottom:6vh}#flightBadge{top:3vh}#phaseNo{font-size:2em}
+ #flightBadge h3{font-size:1em}#remaining{top:13vh}
+ #panelInfo{padding:1em}
+ #panelInfo h2{font-size:2.25em}
+ #stackChoice{font-size:.86em!important}#outroButtons{flex-wrap:wrap}
+}
+@media(max-height:500px){
+ #voyage{--scale:clamp(10px,2.23vh,14px)}
+ #panelInfo{width:min(555px,92vw);padding:1em;font-size:13px}
+ #flightBadge h3{font-size:1.2em}#vControls .orb{width:2.25em;height:2.25em}#phaseNo{font-size:2.2em}
+ #openBrand h2{font-size:10.2vh}
+}
+
+#voyage #pauseRun svg{stroke-width:4.4}

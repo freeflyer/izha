@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Звичайний сніданок • Рейс 07</title>
+<link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/arcade.css">
+<script defer src="./js/vendor.min.js"></script>
+<script defer src="./js/course.js"></script>
+<script defer src="./js/game.js"></script>
+</head>
+<body>
+<div id="loading">Підсмажую хліб…</div>
+<canvas id="view" role="img" aria-label="Перетягни на верхній тост помідори, сир або інші предмети"></canvas>
+<canvas id="guide" aria-hidden="true"></canvas>
+<div id="ui">
+ <div id="challenge" aria-live="polite">
+  <svg id="face" viewBox="0 0 84 84" aria-hidden="true">
+   <g stroke="#361707" stroke-linejoin="round">
+    <path stroke-width="4" fill="#ae4e19" d="M11 40C-3 34-1 12 23 9Q43 4 62 10C83 12 90 32 73 41L72 67Q71 77 60 77H23Q13 76 13 67Z"/>
+    <path stroke="#f79733" stroke-width="4" fill="#ffdf93" d="M18 35C6 30 8 18 25 15Q42 10 60 16C76 19 78 31 66 36L65 64Q65 70 59 70H26Q20 70 20 64Z"/>
+   </g>
+   <ellipse cx="24" cy="52" rx="7" ry="4" fill="#f48758"/><ellipse cx="61" cy="52" rx="7" ry="4" fill="#f48758"/>
+   <g id="eyes"><g fill="#fffdf8" stroke="#381a0e" stroke-width="2.5"><ellipse cx="31" cy="38" rx="9.5" ry="11"/><ellipse cx="53" cy="38" rx="9.5" ry="11"/></g>
+    <g id="look"><circle cx="32" cy="38" r="5"/><circle cx="52" cy="38" r="5"/><circle cx="30" cy="36" r="1.9" fill="white"/><circle cx="50" cy="36" r="1.9" fill="white"/></g>
+   </g>
+   <path fill="#421a14" d="M30 52q11 3 24-1c-3 16-20 17-24 1"/><path fill="#f86e6b" d="M36 60q6-6 13-1-6 7-13 1"/>
+  </svg>
+  <div id="status"><div id="goal">Поклади 3 предмети на тост</div><div id="meter"></div></div>
+  <div id="counter"><span id="count">0</span><span id="goalN">/3</span></div>
+ </div>
+ <div id="remark" hidden aria-live="polite"></div>
+ <div id="pop" hidden></div>
+ <nav id="controls" aria-label="Керування">
+ <button class="disc" id="fromTable" title="Головне меню" aria-label="Головне меню"><svg viewBox="0 0 28 28"><path d="M2 13 14 3l12 10M5 11v13h6v-8h6v8h6V11"/></svg></button>
+  <button class="disc" id="undo" title="Скасувати хід" aria-label="Скасувати хід" disabled><svg viewBox="0 0 28 28"><path d="m10 4-7 7 7 7M4 11h12q9 0 9 8t-12 6"/></svg></button>
+  <button class="disc" id="again" title="Почати заново" aria-label="Почати заново"><svg viewBox="0 0 28 28"><path d="M5 10a10.2 10.2 0 1 1-1 8M4 3v8h8"/></svg></button>
+
+  <button class="disc" id="photo" title="Переглянути сцену без написів" aria-label="Переглянути сцену без написів"><svg viewBox="0 0 28 28"><path d="M3 8h5l2-4h8l2 4h5q1 0 1 2v12q0 2-2 2H4q-2 0-2-2V10q0-2 1-2Z"/><circle cx="14" cy="15" r="5.4"/></svg></button>
+  <button class="disc" id="rules" title="Як грати" aria-label="Як грати"><svg viewBox="0 0 28 28" stroke-width="3.7"><path d="M8 9a6 5.7 0 1 1 9.3 4.5q-3.3 1.8-3.3 3.9M14 23h.05"/></svg></button>
+  <button class="disc" id="sound" aria-pressed="false" title="Увімкнути звук" aria-label="Увімкнути звук"><svg viewBox="0 0 30 30"><path d="M3 11h5l7-6v20l-7-6H3Z" fill="currentColor"/><path id="speaker" d="m21 12 6 6m0-6-6 6"/></svg></button>
+ </nav>
+ <div id="footer">
+  <div id="tools" hidden>
+   <button id="turn" title="Повернути на 45 градусів"><svg viewBox="0 0 24 24"><path d="M20 9a9 9 0 1 0 .3 6M21 3v7h-7"/></svg>Повернути</button>
+   <button id="flip" title="Перевернути набік"><svg viewBox="0 0 24 24"><path d="M4 9q0-6 8-6t8 6M1 6l3 4 4-4M4 15h16v6H4Z"/></svg>На бік</button>
+   <button id="flat" title="Покласти рівно"><svg viewBox="0 0 24 24"><path d="M3 19h18M12 3v10M7 9l5 5 5-5"/></svg>Вирівняти</button>
+  </div>
+  <div id="tips">
+   <span><svg viewBox="0 0 24 30"><rect x="3" y="2" width="18" height="26" rx="9"/><path d="M12 3v11H4Q2 4 12 3Z" fill="#ffda63" stroke-width="0"/></svg><span id="dragHint">Тягни лівою кнопкою</span><span id="smallHint">Вибери предмет, потім місце</span></span>
+   <i></i><span id="wheelMode"><svg viewBox="0 0 24 30"><rect x="3" y="2" width="18" height="26" rx="9"/><path d="M12 7v6" stroke-width="4"/></svg><span id="wheelHint">Крути коліщатком</span></span>
+   <i></i><span id="rightMode"><svg viewBox="0 0 24 30"><rect x="3" y="2" width="18" height="26" rx="9"/><path d="M12 3v11h8Q22 4 12 3Z" fill="#ffda63" stroke-width="0"/></svg><span id="rightHint">Нахиляй правою</span></span>
+
+  </div>
+ </div>
+</div>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="heading">
+ <section id="card">
+  <button id="close" aria-label="Закрити"><svg viewBox="0 0 28 28" stroke="currentColor" stroke-linecap="round" stroke-width="3.7"><path d="m6 6 16 16m0-16L6 22"/></svg></button>
+  <h1 id="heading">Бутербродна вежа</h1>
+  <p>Склади на позначеному тості <b>3 предмети</b> й дай їм втриматися секунду. Потім спробуй 5 і 7. Навіть виделка рахується!</p>
+  <div class="note">
+   <p><b>Перенести.</b> Тягни лівою кнопкою або клацни по предмету, потім по місцю, куди хочеш його покласти.</p>
+   <p><b>Повернути.</b> Прокрути коліщатко над предметом. Щоб нахилити, тягни правою кнопкою.</p>
+   <p><b>Вирівняти.</b> Клацни по предмету один раз і вибери дію внизу.</p>
+  </div>
+  <p>Кружечок показує місце приземлення. Помідори люблять тікати, тож почни із сиру.</p>
+  <button id="ok">До столу!</button>
+ </section>
+</div>
+<div id="voyage">
+<div id="glass"></div>
+<canvas id="fxInk" aria-hidden="true"></canvas>
+<div id="openTitle">
+ <div id="openBrand"><div id="featureTag">Фізична аркада &nbsp; / &nbsp; ≈ 15 хв</div><h2>Звичайний<br>сніданок<em>.</em></h2></div>
+ <button id="stackChoice" class="smallOpt"><svg viewBox="0 0 24 24"><path d="M2 7 12 2 22 7 12 12ZM2 12 12 17 22 12M2 17 12 22 22 17"/></svg>Вільна гра</button>
+ <button id="opening" class="prime">Відкрити банку<svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+ <span id="touchCap"><svg viewBox="0 0 30 40"><path d="M6 20V4q2-6 6 0v12q3-5 6 0 4-3 6 1 5-1 5 5v8q0 8-8 8h-6q-3 0-5-4L1 22q-1-6 5-2Z"/></svg></span>
+</div>
+<div id="flightUI" hidden>
+ <div id="upperProgress"><span></span></div>
+ <div id="flightBadge"><span id="phaseNo">01</span><div><h3 id="actName"></h3><div id="dots"></div></div></div>
+ <div id="remaining" title="Імпульси від зіткнень"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.4"/><circle cx="13" cy="13" r="5.98"/><circle cx="13" cy="13" r="1.67" fill="currentColor"/></svg><span id="points"></span></div>
+ <div id="flightFoot"><div id="fuel"><svg viewBox="0 0 21 24"><path d="M13 0 1 14h8L7 24l13-15h-8Z"/></svg><span id="charge"><i></i></span><b id="ready">Готово</b></div>
+ <div id="instruction">Клацни по кільцю</div><div id="hits"></div></div>
+</div>
+<div id="caption" hidden><span id="filmTag"></span><h2 id="filmName"></h2><small id="filmNote"></small></div>
+<div id="quiet" hidden>ГРАВІТАЦІЯ <b id="gravity">1,00 g</b></div>
+<button id="skipScene" class="smallOpt" hidden>Пропустити ›</button>
+<div id="outro" hidden>
+ <div class="flightKicker" id="flightLog">РЕЙС 07</div>
+ <h2>Смачного, Земле!</h2><p id="lastLine"></p>
+ <div id="outroButtons"><button class="prime" id="onceMore">Ще один політ</button><button id="chapters" class="smallOpt">Вибрати сцену</button><button id="goTable" class="smallOpt">Вільна гра</button></div>
+</div>
+<div id="vControls">
+ <button id="volume" class="orb" aria-label="Увімкнути звук" title="Увімкнути звук" aria-pressed="false"><svg viewBox="0 0 30 30"><path fill="currentColor" d="M2 11h6l7-6v20l-7-6H2Z"/><path id="vWave" d="m21 12 6 6m0-6-6 6"/></svg></button>
+ <button id="expand" class="orb" aria-label="На весь екран" title="На весь екран"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+ <button id="pauseRun" class="orb" aria-label="Пауза й вибір сцени" title="Пауза й вибір сцени" hidden><svg viewBox="0 0 24 24" stroke-width="4.4"><path d="M7 5v14m10-14v14"/></svg></button>
+</div>
+<div id="freezeSheet" hidden role="dialog" aria-modal="true" aria-label="Вибір сцени">
+ <section id="panelInfo">
+  <div class="flightKicker">Рейс 07 &nbsp; / &nbsp; Орбітальна аркада</div>
+  <h2 id="pauseHeading">Політ на паузі</h2>
+  <p><b>Клацай по світних мішенях.</b> Струмінь повітря спрямує помідор до курсора. Мішені гаснуть від ударів. Подвійні позначки означають, що потрібен ще один удар.</p>
+  <p>Затисни ліву кнопку для сповільнення й прицілювання. Можна тягнути сам помідор та підкручувати його коліщатком.</p>
+  <div id="acts"></div>
+  <div id="panelButtons"><button id="resumeShow" class="prime">Продовжити</button><button id="newWave" class="smallOpt">Далі ›</button><button id="goHome" class="smallOpt">До столу</button></div>
+ </section>
+</div>
+</div>
+</body>
+</html>
