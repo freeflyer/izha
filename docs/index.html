@@ -3,66 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Пограбування сніданку</title>
-<link rel="stylesheet" href="./css/base.css?v=1b3b5bfe3108">
-<link rel="stylesheet" href="./css/arcade.css?v=17a7c8c770b0">
+<meta name="theme-color" content="#161427">
+<title>Ікра • Чхнути до зірок</title>
+<link rel="stylesheet" href="./css/base.css?v=eb62f02ffeec">
+<link rel="stylesheet" href="./css/arcade.css?v=4dc7441e37df">
 <script defer src="./js/vendor.min.js?v=8f86acd23455"></script>
-<script defer src="./js/course.js?v=4443b1200a89"></script>
-<script defer src="./js/game.js?v=7bbf9b87f2c9"></script>
+<script defer src="./js/course.js?v=950ef4f2c16a"></script>
+<script defer src="./js/game.js?v=76d0df077bbc"></script>
 </head>
 <body>
-<div id="loading"><i></i>Підсмажую хліб…</div>
-<canvas id="view" aria-label="Перетягни сир у тарілку та зупини тягачі"></canvas>
+<div id="loading"><span>ІКРА</span><b>Готую сніданок…</b></div>
+<canvas id="view" aria-label="Потягни їжу мишкою, щоб розбудити китеня"></canvas>
 <canvas id="guide" aria-hidden="true"></canvas>
 <div id="ui">
- <div class="gauge"><i id="elapsed"></i></div>
- <header id="brief">
-  <span class="badge"><svg viewBox="0 0 48 48"><path d="M7 12q17-1 17-8 0 7 17 8v13Q40 37 24 44 8 37 7 25Z" fill="#ffe6a1" stroke="#25170f" stroke-width="2.7"/><path d="M15 18h18v12H15z" fill="#291d19" stroke="#291d19" stroke-width="3" stroke-linejoin="round"/><path d="M19 22v4m10-4v4" stroke="#ffde54" stroke-width="3" stroke-linecap="round"/></svg></span>
-  <div><div class="mono" id="phase">ОБОРОНА 01 / 09</div><h1 id="goal">Не дай вкрасти сир!</h1></div>
- </header>
- <div id="stats" aria-live="polite"><div title="Їжа під захистом" id="kept"><svg viewBox="0 0 30 26"><path d="M3 13a12 8.5 0 1 0 24 0 12 8.5 0 1 0-24 0ZM8 13a7 4 0 1 0 14 0 7 4 0 1 0-14 0Z"/></svg><b id="safe">15</b><small>/15</small></div><span id="stops" title="Зірви 8 спроб крадіжки">Захист 0 / 8</span><strong id="timer">14:00</strong><div title="Бали за захист"><svg class="star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></svg><b id="points">0</b></div></div>
+ <div id="voyage"><svg viewBox="0 0 60 52" fill="currentColor"><path d="M6 26c2-8 12-12 20-10 7 2 11 9 16 12 2-9 8-11 15-10l-5 10 5 6q-6 2-14-1Q29 51 13 40Q4 34 6 26"/><path d="M19 12q-1-9-10-8 0 7 10 8m4 0q1-11 11-10 1 7-11 10"/><circle cx="15" cy="25" r="2.4" fill="#14122a"/><path d="M8 31q6 6 11 2" fill="none" stroke="#14122a" stroke-width="2" stroke-linecap="round"/></svg>
+ <div><div id="count"></div><strong id="title"></strong></div></div>
  <nav>
-  <button id="recenter" aria-label="Повернути камеру" title="Повернути камеру"><svg viewBox="0 0 28 28"><path d="M2 12V5h7m10 0h7v7m0 5v6h-7M9 23H2v-6"/><circle cx="14" cy="14" r="5"/></svg></button>
-  <button id="sound" aria-label="Увімкнути звук" title="Увімкнути звук" aria-pressed="false"><svg viewBox="0 0 30 30"><path d="M3 11h5l7-6v20l-7-6H3Z" fill="currentColor"/><path id="speaker" d="m21 12 6 6m0-6-6 6"/></svg></button>
-  <button id="help" title="Як грати" aria-label="Як грати"><svg viewBox="0 0 28 28"><path d="M8 9a6 5.7 0 1 1 9.3 4.5q-3.3 1.8-3.3 3.9M14 23h.05"/></svg></button>
-  <button id="pause" title="Пауза" aria-label="Пауза"><svg viewBox="0 0 28 28"><path d="M9 6v16M19 6v16" stroke-width="4.6"/></svg></button>
+  <button id="sound" title="Увімкнути звук" aria-label="Увімкнути звук" aria-pressed="false"><svg viewBox="0 0 30 30"><path d="M3 11h5l7-6v20l-7-6H3Z" fill="currentColor"/><path id="speaker" d="m21 12 6 6m0-6-6 6"/></svg></button>
+  <button id="pause" title="Пауза та керування" aria-label="Пауза та керування"><svg viewBox="0 0 30 30"><path d="M10 7v16M20 7v16" stroke-width="4"/></svg></button>
  </nav>
- <div id="notice" hidden></div>
- <div id="banner" hidden></div>
- <div id="pop" hidden></div>
- <div id="danger" hidden></div>
  <div id="footer">
-  <div id="tip">Тягни сир ліворуч, щоб зірвати трос</div>
-  <div id="buttons">
-   <button id="slow" title="Сповільнити час"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9M12 7v6l4 2M4 7h4M2 3h5"/></svg>Слоумо</button>
-   <button id="jump" class="primary" title="Підкинути все на тарілці"><svg viewBox="0 0 30 30"><path d="M3 21q12 9 24 0M15 19V3m-6 6 6-6 6 6"/></svg><span>Підкинути</span></button>
-   <button id="tow" hidden><svg viewBox="0 0 28 28"><rect x="3" y="7" width="22" height="17" rx="4"/><path d="M14 3v4m-5 7v3m10-3v3"/></svg><span>Буксир</span></button>
-   <button id="pin" hidden><svg viewBox="0 0 24 24"><path d="M6 4h12l-2 2v5l3 4H5l3-4V6ZM12 16v6"/></svg><span>Фіксатор</span></button>
-   <button id="turbo" title="Змінити темп нальоту"><svg viewBox="0 0 26 26"><path d="m4 6 8 7-8 7m10-14 8 7-8 7"/></svg><span>Швидше</span></button>
-  </div>
-  <div id="tools" hidden>
-   <button id="turn">↻ Обернути</button><button id="flip">Перевернути</button><button id="pour">Нахилити</button><button id="lift">↕ Висота</button><button id="flat">Вирівняти</button>
-  </div>
-  <div id="tips" hidden><span id="dragHint"></span></div>
+ <span id="note" hidden></span>
+ <div id="mission"><svg viewBox="0 0 32 32"><path d="M8 2l17 16-9 1 5 9-5 2-5-10-6 6z" fill="#ffdc7c" stroke="#ffdc7c" stroke-linejoin="round"/></svg><strong id="tip"></strong><b id="value"></b><i id="meter"></i></div>
+ <button id="again" hidden>Знову</button>
  </div>
 </div>
-<section id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+<section id="pauseLayer" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
  <div id="card">
-  <div class="mono" id="sector">ДОСЬЄ 07</div>
-  <h2 id="menuTitle">Пограбування сніданку</h2>
-  <p id="summary"></p>
-  <div id="rules">
-   <p><b>Зірви 8 крадіжок і збережи хоча б 8 із 15 шматочків.</b> Захист зростає, коли ти зриваєш троси, захоплюєш роботів або повертаєш їжу. Усе, що потрапило на червону смугу праворуч, вважається вкраденим. Перетягни здобич назад до кінця відліку.</p>
-   <p><b>Ліва кнопка</b> піднімає будь-який предмет або робота. Потягни проти троса, щоб зірвати гак. Тягни за стіл правою кнопкою для огляду.</p>
-   <p><b>Права кнопка</b> нахиляє, коліщатко обертає. Клікни один раз, щоб з’явилися кнопки дій, і ще раз, щоб покласти предмет.</p>
-   <p><b>Твоя команда.</b> Перенеси жовтого тягача на тарілку. Бірюзовий робот повертатиме їжу. Проведи виделкою по тросах або перетягни один трос на іншого робота. Відкрий банку й нахили її над колесами.</p>
-   <p id="later">Затисни «Підкинути» для вищого стрибка. Після трьох перехоплень він розкручує тарілку. Зніми обидва гаки крана, щоб керувати ним.</p>
-  </div>
-  <div id="result" hidden></div>
-  <div id="actions"><button class="primary" id="resume">Продовжити</button><button id="restart">Спочатку</button></div>
-  <div id="extra"><button id="clean">Сховати написи</button><button id="expand">На весь екран</button><button id="fpsSwitch">Показати FPS</button></div>
+ <div class="kicker">ІКРА &nbsp; / &nbsp; ЧХНУТИ ДО ЗІРОК</div>
+ <h1 id="heading">Пауза</h1>
+ <p id="help"></p>
+ <p>Тягни лівою кнопкою й відпускай, коли нитка світиться золотом. Права кнопка нахиляє, коліщатко обертає.</p>
+ <div class="row"><button id="resume">Продовжити</button><button id="reset">Спочатку</button></div>
+ <div class="row extra"><button id="reduce">Менше руху</button><button id="full">На весь екран</button><button id="fpsButton">Показати FPS</button></div>
  </div>
 </section>
-<div id="fps" hidden></div>
+<output id="fps" hidden></output>
 </body>
 </html>

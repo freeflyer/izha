@@ -1,43 +1,16 @@
-@media(max-width:930px),(max-aspect-ratio:6/5){
- :root{--k:clamp(11.5px,1.65vw,16px);--pad:1.74vw}
- #stats{font-size:.92em;gap:.45em}
- #buttons,#tools{font-size:.92em}
- #brief{padding:.7em;gap:.6em}
- .badge{display:none}
- #tip{white-space:normal;width:max-content;max-width:89vw}
+@media(max-aspect-ratio:1/1){
+ :root{--unit:clamp(13px,3.43vw,20px);--pad:3vw}
+ #voyage{max-width:68vw}
+ #footer{bottom:7vh}
+ #mission{font-size:1em}
+ #card{padding:1.58em}
 }
-@media(max-width:640px),(max-aspect-ratio:4/5){
- :root{--k:clamp(12px,3.33vw,16px);--pad:3.2vw}
- #brief{max-width:61vw;padding:.67em .94em .79em}
- #stats{left:var(--pad);top:calc(var(--pad) + 5em);translate:none}
- #danger{font-size:.83em;top:calc(var(--pad) + 5.5em)}
- #notice{top:calc(var(--pad) + 8.5em);max-width:81vw;font-size:.95em}
- #recenter{display:none}
- nav button{width:2.52em}
- #buttons,#tools{width:94vw;flex-wrap:wrap}
- #banner{font-size:6vw;top:27%}
- #footer{bottom:5.8%;width:94vw}
- #extra{flex-wrap:wrap}
- #card{padding:1.65em 1.3em}
+@media(max-height:500px){
+ :root{--unit:clamp(11px,1.74vw,16px);--pad:12px}
+ #footer{bottom:2.75vh;gap:.31em}
+ #note{font-size:.89em}
+ #mission{font-size:1em;padding:.64em 1em .71em}
+ #voyage{padding:.42em 1em .51em .6em}
+ #card{padding:1.33em 1.51em}
 }
-@media(max-height:480px) and (orientation:landscape){
- :root{--k:clamp(10px,1.6vw,13px);--pad:8px}
- #brief{max-width:35vw}
- #stats{top:var(--pad);left:51%;translate:-50% 0;font-size:.87em}
- #footer{bottom:2%;gap:.44em}
- #tip{padding:.32em .84em .39em}
- #buttons,#tools{font-size:.86em}
- #buttons button,#tools button{padding:.64em .95em .75em}
- #notice{top:calc(var(--pad) + 4.7em);max-width:33vw}
- #danger{font-size:.77em}
-}
-
-@media(min-width:641px) and (max-width:1140px){
- #brief{max-width:31vw}
- #stats{font-size:.87em}
-}
-@media(max-width:640px){
- #danger{top:calc(var(--pad) + 8.86em);right:var(--pad);max-width:41vw}
- #notice{top:calc(var(--pad) + 8.31em);left:var(--pad);max-width:53vw;font-size:.87em}
- #stats{gap:.52em}
-}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
