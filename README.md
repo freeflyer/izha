@@ -1,20 +1,17 @@
-# Ikra • A Sneeze to the Stars
+# Ikra • Overpressure
 
-A photograph of toast, tomatoes, cheese and a jar of roe turns into a miniature rescue adventure. Follow the golden thread from a breakfast plate to a city, an ocean and a sky full of orbiting food. The same objects travel with you throughout the game.
+A 3D physics game about a breakfast that builds up a little too much pressure. Throw the food, fly the plate between buildings, carve currents through a sea of roe, then turn the same ingredients into orbiting planets. Scrub the opening accident to choose where the energy lands.
 
 ## Play
 
-Open [docs/index.html](docs/index.html) in a desktop browser with WebGL 2. Drag any piece of food to begin. The interface is in Ukrainian. Sound starts muted.
+Open [docs/index.html](docs/index.html) in a desktop WebGL 2 browser. Drag, hold or flick anywhere. Right-drag tilts objects and the wheel rotates them. The world moves on its own, while your interventions drive the transitions. There is no countdown, mandatory route or fail state.
 
-- Hold the left mouse button to pull an object. Release when the thread turns gold for a stronger response.
-- Right-drag to tilt an object or the plate. Use the wheel to rotate.
-- Follow the moving hints. You can collect several rings in one sweep. To loosen a loop quickly, pull it taut and ease back before letting go.
-- The pause menu has hints, a reduced-motion option, full screen and a frame-rate display.
+The interface is in Ukrainian. Audio starts muted. The pause menu offers control hints, reduced motion, full screen and a frame-rate display.
 
-Progress follows your actions. There is no round timer or automatic loss. After returning home, touch the jar and select an object to replay the first gesture with a second hand.
+## How it works
 
-## Implementation
+Three.js and cannon-es are bundled locally. Code generates the geometry, surface patterns, shader effects, music and audio. The tabletop uses a 120 Hz rigid-body solver and a separate model for the jar's contents. Later scenes use stylized steering, fluid and orbital dynamics. The rewind buffer stores actual object poses, velocities and roe positions from your run.
 
-The complete static site is in [docs](docs/). GitHub Pages can serve it directly. Three.js and cannon-es are bundled locally. The game generates its geometry, materials, textures, particles, music and sound effects in code.
+Serve [docs](docs/) as the GitHub Pages source. No build step, asset server or network requests to third parties are required. The reference photo and standalone HTML edition are excluded from Git.
 
-Rigid bodies use a fixed 120 Hz step. A separate granular solver models the jar's contents. The elastic cheese, flying animals and planetary effects use stylized simulations. The reference photo and the optional standalone HTML are excluded from version control.
+[Design notes](DESIGN.md) summarize the two design reviews, including rejected ideas and spoilers.

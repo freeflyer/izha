@@ -4,36 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#161427">
-<title>Ікра • Чхнути до зірок</title>
+<title>ІКРА • Надлишковий тиск</title>
 <link rel="stylesheet" href="./css/base.css?v=eb62f02ffeec">
-<link rel="stylesheet" href="./css/arcade.css?v=4dc7441e37df">
+<link rel="stylesheet" href="./css/arcade.css?v=2bce51510152">
 <script defer src="./js/vendor.min.js?v=8f86acd23455"></script>
-<script defer src="./js/course.js?v=950ef4f2c16a"></script>
-<script defer src="./js/game.js?v=76d0df077bbc"></script>
+<script defer src="./js/course.js?v=6d3cfdbf3752"></script>
+<script defer src="./js/game.js?v=88e33a2ac31a"></script>
 </head>
 <body>
 <div id="loading"><span>ІКРА</span><b>Готую сніданок…</b></div>
-<canvas id="view" aria-label="Потягни їжу мишкою, щоб розбудити китеня"></canvas>
+<canvas id="view" aria-label="Сніданок під тиском. Тягни, нахиляй та кидай предмети мишкою."></canvas>
 <canvas id="guide" aria-hidden="true"></canvas>
 <div id="ui">
- <div id="voyage"><svg viewBox="0 0 60 52" fill="currentColor"><path d="M6 26c2-8 12-12 20-10 7 2 11 9 16 12 2-9 8-11 15-10l-5 10 5 6q-6 2-14-1Q29 51 13 40Q4 34 6 26"/><path d="M19 12q-1-9-10-8 0 7 10 8m4 0q1-11 11-10 1 7-11 10"/><circle cx="15" cy="25" r="2.4" fill="#14122a"/><path d="M8 31q6 6 11 2" fill="none" stroke="#14122a" stroke-width="2" stroke-linecap="round"/></svg>
- <div><div id="count"></div><strong id="title"></strong></div></div>
+ <div id="voyage"><svg viewBox="0 0 56 56" fill="none" stroke-linecap="round">
+  <path d="M10 44a24 24 0 1 1 36 0" stroke="#ffffff42" stroke-width="4.4"/>
+  <path id="track" d="M10 44a24 24 0 1 1 36 0" pathLength="100" stroke="currentColor" stroke-width="4.4"/>
+  <path id="needle" d="M28 29L15 41" stroke="#fff8de" stroke-width="3.2"/>
+  <circle cx="28" cy="29" r="4.6" fill="currentColor"/>
+ </svg> <div><div id="count"></div><strong id="title"></strong></div></div>
  <nav>
   <button id="sound" title="Увімкнути звук" aria-label="Увімкнути звук" aria-pressed="false"><svg viewBox="0 0 30 30"><path d="M3 11h5l7-6v20l-7-6H3Z" fill="currentColor"/><path id="speaker" d="m21 12 6 6m0-6-6 6"/></svg></button>
   <button id="pause" title="Пауза та керування" aria-label="Пауза та керування"><svg viewBox="0 0 30 30"><path d="M10 7v16M20 7v16" stroke-width="4"/></svg></button>
  </nav>
  <div id="footer">
  <span id="note" hidden></span>
- <div id="mission"><svg viewBox="0 0 32 32"><path d="M8 2l17 16-9 1 5 9-5 2-5-10-6 6z" fill="#ffdc7c" stroke="#ffdc7c" stroke-linejoin="round"/></svg><strong id="tip"></strong><b id="value"></b><i id="meter"></i></div>
- <button id="again" hidden>Знову</button>
+ <div id="mission"><strong id="tip"></strong><b id="value"></b></div>
+ <button id="again" hidden>Ще заїзд</button>
  </div>
 </div>
 <section id="pauseLayer" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
  <div id="card">
- <div class="kicker">ІКРА &nbsp; / &nbsp; ЧХНУТИ ДО ЗІРОК</div>
+ <div class="kicker">ІКРА &nbsp; / &nbsp; НАДЛИШКОВИЙ ТИСК</div>
  <h1 id="heading">Пауза</h1>
  <p id="help"></p>
- <p>Тягни лівою кнопкою й відпускай, коли нитка світиться золотом. Права кнопка нахиляє, коліщатко обертає.</p>
+ <p>Затисни ліву кнопку й рухай мишу. Права кнопка нахиляє предмет, коліщатко обертає. Натискання на вільну поверхню теж діє.</p>
  <div class="row"><button id="resume">Продовжити</button><button id="reset">Спочатку</button></div>
  <div class="row extra"><button id="reduce">Менше руху</button><button id="full">На весь екран</button><button id="fpsButton">Показати FPS</button></div>
  </div>
