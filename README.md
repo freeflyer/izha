@@ -8,7 +8,7 @@ Open [docs/index.html](docs/index.html) in a desktop WebGL 2 browser. Start by d
 
 A small movement sends a ripple across the plate. As you move more weight and build up pressure, grains of roe start to jump, other ingredients bounce and the tabletop opens. Pressure holds at the level you reached if you stop. The ride has no countdown or mandatory route.
 
-The interface is in Ukrainian. Audio starts muted. The pause menu offers control hints, reduced motion, full screen and a frame-rate display.
+The interface is in Ukrainian. Audio is on by default and begins with the first move. Use the speaker button to mute it. The pause menu offers control hints, reduced motion, full screen and a frame-rate display.
 
 ## How it works
 

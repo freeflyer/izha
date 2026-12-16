@@ -976,16 +976,46 @@ function settlePhotograph(){
 }
 settlePhotograph();
 
-// Sound is opt-in. No audio context exists before the speaker is clicked.
-let audio=null,mixBus,noiseData,enabled=false;
+// Sound starts enabled. Unlock Web Audio on a gesture without starting the simulation.
+let audio=null,mixBus,noiseData,enabled=true;
+const audioReady=()=>enabled&&!paused&&audio?.state==='running'&&mixBus&&noiseData;
+function soundButton(){
+ const button=$('sound');
+ button.setAttribute('aria-pressed',String(enabled));
+ button.setAttribute('aria-label',button.title=(enabled?'Вимкнути':'Увімкнути')+' звук');
+ $('speaker').setAttribute('d',enabled?'M21 10q5 5 0 10m4-14q8 9 0 18':'m21 12 6 6m0-6-6 6')
+}
+function wakeSound(){
+ if(!enabled||paused)return;
+ try{
+  if(!audio){
+   audio=new (window.AudioContext||window.webkitAudioContext)();
+   mixBus=audio.createGain();mixBus.gain.value=.36;mixBus.connect(audio.destination);
+   noiseData=audio.createBuffer(1,audio.sampleRate*.55,audio.sampleRate);
+   const samples=noiseData.getChannelData(0);
+   for(let i=0;i<samples.length;i++)samples[i]=rnd()*2-1
+  }
+  // A browser can defer playback until pointerup, especially on touch.
+  if(audio.state!=='running')audio.resume().catch(()=>{})
+ }catch{
+  enabled=false;soundButton();$('sound').hidden=true
+ }
+}
+function suspendSound(){
+ if(audio)audio.suspend().catch(()=>{})
+}
+canvas.addEventListener('pointerdown',wakeSound);
+canvas.addEventListener('pointerup',wakeSound);
+
 function tone(from,to,duration,level,type='sine',offset=0){
- if(!enabled)return;
+ if(!audioReady())return;
  const osc=audio.createOscillator(),vol=audio.createGain(),t=audio.currentTime+offset;
  osc.type=type;osc.frequency.setValueAtTime(from,t);osc.frequency.exponentialRampToValueAtTime(to,t+duration);
  vol.gain.setValueAtTime(.0001,t);vol.gain.exponentialRampToValueAtTime(level,t+.008);vol.gain.exponentialRampToValueAtTime(.0001,t+duration);
  osc.connect(vol);vol.connect(mixBus);osc.start(t);osc.stop(t+duration+.007)
 }
 function crackle(freq,duration,level,offset=0){
+ if(!audioReady())return;
  const noiseNode=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain(),t=audio.currentTime+offset;
  filter.type='bandpass';filter.frequency.value=freq;filter.Q.value=.7;
  noiseNode.buffer=noiseData;noiseNode.connect(filter);filter.connect(gain);gain.connect(mixBus);
@@ -993,7 +1023,7 @@ function crackle(freq,duration,level,offset=0){
  noiseNode.start(t);noiseNode.stop(t+duration)
 }
 function sfx(name,amount=1){
- if(!enabled)return;
+ if(!audioReady())return;
  switch(name){
  case 'tap':tone(210,76,.116,.25*amount);crackle(1250,.09,.077*amount);break;
  case 'boing':tone(284,875,.249,.207,'triangle');tone(95,380,.225,.15);break;
@@ -1009,22 +1039,9 @@ function sfx(name,amount=1){
  }}
 }
 $('sound').onclick=()=>{
- try{
-  if(!audio){
-   audio=new (window.AudioContext||window.webkitAudioContext)();
-   mixBus=audio.createGain();mixBus.gain.value=.36;mixBus.connect(audio.destination);
-   noiseData=audio.createBuffer(1,audio.sampleRate*.55,audio.sampleRate);
-   const samples=noiseData.getChannelData(0);for(let i=0;i<samples.length;i++)samples[i]=rnd()*2-1
-  }
-  enabled=!enabled;
-  if(enabled){audio.resume();sfx('click')}else audio.suspend();
-  $('sound').setAttribute('aria-pressed',enabled);
-  $('sound').setAttribute('aria-label',$('sound').title=(enabled?'Вимкнути':'Увімкнути')+' звук');
-  $('speaker').setAttribute('d',enabled?'M21 10q5 5 0 10m4-14q8 9 0 18':'m21 12 6 6m0-6-6 6')
- }catch{enabled=false;$('sound').hidden=true}
+ enabled=!enabled;soundButton();
+ if(enabled){wakeSound();sfx('click')}else suspendSound()
 };
-
-
 
 function pulse(el){
  el.animate([{scale:'.86',rotate:'-3deg'},{scale:'1.09',offset:.55},{scale:'1'}],{duration:320,easing:'ease-out'})
@@ -1053,7 +1070,7 @@ const HeistSound=(()=>{
  const last=Object.create(null);
  const gate={step:.128,rotor:.322,alarm:1.42,winch:.32,break:.123,shock:.23,
              upgrade:.41,rescue:.23,lost:.21,start:.58,victory:1.5,finale:1.32};
- const ready=()=>enabled&&audio&&mixBus&&audio.state!=='closed'&&audio.state!=='suspended';
+ const ready=audioReady;
  function pizz(note,length,gain,delay){
   const f=hz(note);
   tone(f*1.024,f,length,gain,'triangle',delay);
@@ -7241,7 +7258,7 @@ function initiate(a,hit){
   h.lastPos=h.source.clone();h.strain=0;
   S.catchAt=t
  }
- if(n!==0||S.manual>1)sfx(m===cap?'lid':'click')
+ sfx(m===cap?'lid':'click')
 }
 function down(e){
  if(paused||action||!e.isPrimary||![0,2].includes(e.button))return;
@@ -7637,8 +7654,8 @@ function screenSize(){
 }
 function pause(value){
  paused=value;cancelInput();$('pauseLayer').hidden=!value;$('ui').inert=value;
- if(value){uiText('help',!S.live?'Візьми помідор або інший предмет і трохи посунь. Відпусти, щоб він покотився.':Passage[S.stage][2]);if(enabled)audio.suspend()}
- else if(enabled)audio.resume();
+ if(value){uiText('help',!S.live?'Візьми помідор або інший предмет і трохи посунь. Відпусти, щоб він покотився.':Passage[S.stage][2]);suspendSound()}
+ else if(audio)wakeSound();
  stamp=performance.now()
 }
 $('pause').onclick=()=>pause(true);$('resume').onclick=()=>pause(false);
